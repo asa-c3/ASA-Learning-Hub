@@ -92,7 +92,7 @@
       <a class="tile" href="#online-classes" data-keywords="online classes zoom google meet recorded classes">
         <span class="tile-icon">🎥</span><span><strong>Online Classes</strong><small>Live and recorded learning</small></span><span class="arrow">›</span>
       </a>
-      <a class="tile" href="#model-papers" data-keywords="model question papers class 1 2 3 4 5 6 7 8 9 10 11 12 sample papers practice">
+      <a class="tile" href="model-papers.html" data-keywords="model question papers class 1 2 3 4 5 6 7 8 9 10 11 12 sample papers practice">
         <span class="tile-icon">📄</span><span><strong>Model Question Papers</strong><small>Practice papers for Classes I–XII</small></span><span class="arrow">›</span>
       </a>
       <a class="tile" href="https://www.youtube.com/" target="_blank" rel="noopener" data-keywords="youtube videos ma yazdani lessons">
@@ -109,15 +109,8 @@
 
 
 
-    <section class="panel" id="model-papers" style="margin-top:24px">
-      <h3>Model Question Papers — Classes I–XII</h3>
-      <p>Choose your class. Add the matching PDF or Google Drive folder link to each class card when your papers are ready.</p>
-      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px">
-        <a class="action secondary" style="justify-content:center" href="#class-1">Class 1</a>\n        <a class="action secondary" style="justify-content:center" href="#class-2">Class 2</a>\n        <a class="action secondary" style="justify-content:center" href="#class-3">Class 3</a>\n        <a class="action secondary" style="justify-content:center" href="#class-4">Class 4</a>\n        <a class="action secondary" style="justify-content:center" href="#class-5">Class 5</a>\n        <a class="action secondary" style="justify-content:center" href="#class-6">Class 6</a>\n        <a class="action secondary" style="justify-content:center" href="#class-7">Class 7</a>\n        <a class="action secondary" style="justify-content:center" href="#class-8">Class 8</a>\n        <a class="action secondary" style="justify-content:center" href="#class-9">Class 9</a>\n        <a class="action secondary" style="justify-content:center" href="#class-10">Class 10</a>\n        <a class="action secondary" style="justify-content:center" href="#class-11">Class 11</a>\n        <a class="action secondary" style="justify-content:center" href="#class-12">Class 12</a>\n      </div>
-      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
-        <div id="class-1" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 1</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n        <div id="class-2" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 2</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n        <div id="class-3" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 3</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n        <div id="class-4" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 4</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n        <div id="class-5" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 5</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n        <div id="class-6" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 6</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n        <div id="class-7" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 7</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n        <div id="class-8" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 8</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n        <div id="class-9" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 9</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n        <div id="class-10" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 10</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n        <div id="class-11" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 11</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n        <div id="class-12" style="border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px"><strong>Class 12</strong><div style="color:var(--muted);margin-top:5px">Question paper links to be added</div></div>\n      </div>
-    </section>
-\n    <div class="lower">
+
+    <div class="lower">
       <section class="panel">
         <h3>Connect with ASA</h3>
         <p>For admissions, class information, study support or general enquiries, contact the coaching centre.</p>
@@ -153,7 +146,7 @@
     $('searchForm').addEventListener('submit',e=>{e.preventDefault();searchResources()});
     $('searchInput').addEventListener('input',searchResources);
     function saveVCard(){
-      const card=['BEGIN:VCARD','VERSION:3.0','FN:ASA CHILD COACHING CENTRE','ORG:ASA CHILD COACHING CENTRE','TEL;TYPE=CELL:9163772876','TEL;TYPE=CELL:7980406271','ADR;TYPE=WORK:;;15 Harin Bari 1st Lane;Kolkata;;700073;India','NOTE:Learn today, lead tomorrow','END:VCARD'].join('\\r\\n');
+      const card=['BEGIN:VCARD','VERSION:3.0','FN:ASA CHILD COACHING CENTRE','ORG:ASA CHILD COACHING CENTRE','TEL;TYPE=CELL:9163772876','TEL;TYPE=CELL:7980406271','ADR;TYPE=WORK:;;15 Harin Bari 1st Lane;Kolkata;;700073;India','NOTE:Learn today, lead tomorrow','END:VCARD'].join('\\r\');
       const blob=new Blob([card],{type:'text/vcard'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ASA-Child-Coaching-Centre.vcf';a.click();URL.revokeObjectURL(url);toast('Contact card downloaded');
     }
     $('saveContact').addEventListener('click',saveVCard);$('saveContactTop').addEventListener('click',saveVCard);
@@ -164,6 +157,7 @@
     // Replace the placeholder QR with a QR for the live URL after publishing.
     if(!location.href.startsWith('file:')) $('qrImage').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(location.href);
     else $('qrImage').alt='QR code will appear after publishing the website';
+
   </script>
 </body>
 </html>
