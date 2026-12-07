@@ -1,17 +1,75 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Study Materials | ASA CHILD COACHING CENTRE</title><style>
-:root{--p:#32145f;--p2:#5b2a91;--ink:#241638;--muted:#766b83;--line:#ece5f5}*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#f5effc,#fff 420px);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
-a{color:inherit;text-decoration:none}.wrap{width:min(1000px,calc(100% - 32px));margin:auto}
-header{background:linear-gradient(135deg,#251044,#5c3189);color:white;padding:20px 0}.brand{font-weight:850;letter-spacing:.06em}.brand small{display:block;color:#e8dafa;font-weight:400;margin-top:4px}
-main{padding:28px 0 55px}.back{display:inline-block;color:var(--p2);font-size:13px;font-weight:800;margin-bottom:18px}
-h1{font-size:clamp(27px,4vw,37px);margin:0 0 8px}.intro,.muted{font-size:13px;color:var(--muted);line-height:1.7}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:17px;box-shadow:0 6px 20px #3b1a5b08}
-h2{font-size:18px;margin:0 0 9px}h3{font-size:14px;margin:0 0 7px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:800}
-.field select,.field input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink);font:inherit}
-.row,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.result{background:#fbf9ff;border:1px dashed #d9cce8;border-radius:13px;padding:15px;margin-top:13px;color:var(--muted);font-size:13px;line-height:1.65}
-.item{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}.item p{font-size:12px;color:var(--muted);line-height:1.6;margin:6px 0}
-.btn{display:inline-block;border:0;background:var(--p2);color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;margin:5px 5px 0 0}.btn.light{background:#f1eafa;color:var(--p)}
-.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{background:#f4eefb;border:1px solid #e9def5;color:#4a286d;border-radius:999px;padding:7px 10px;font-size:11px}
-footer{background:#241039;color:#d8cbe7;padding:20px 0;text-align:center;font-size:11px;line-height:1.8}
-@media(max-width:560px){.row,.cards{grid-template-columns:1fr}.panel{padding:15px}}
-</style></head><body><header><div class="wrap"><div class="brand">ASA CHILD COACHING CENTRE<small>Learn today, lead tomorrow</small></div></div></header><main class="wrap"><a class="back" href="index.html">← Back to ASA Learning Hub</a><h1>Study Materials</h1><p class="intro">Find notes, PDFs, worksheets, chapter resources and downloadable learning files.</p><section class="panel"><h2>Find study material</h2><p class="muted">Choose class, subject, chapter and resource type.</p><div class="row"><div class="field"><label>Class</label><select id="cls"><option value="">Choose class</option><option value="1">Class I</option><option value="2">Class II</option><option value="3">Class III</option><option value="4">Class IV</option><option value="5">Class V</option><option value="6">Class VI</option><option value="7">Class VII</option><option value="8">Class VIII</option><option value="9">Class IX</option><option value="10">Class X</option><option value="11">Class XI</option><option value="12">Class XII</option></select></div><div class="field"><label>Subject</label><select id="sub" disabled><option>Choose class first</option></select></div></div><div class="row"><div class="field"><label>Chapter / Topic</label><input id="chapter" placeholder="Enter chapter or topic"></div><div class="field"><label>Resource type</label><select id="type"><option value="">Choose type</option><option>Chapter Notes</option><option>PDF Notes</option><option>Worksheets</option><option>Practice Questions</option><option>Revision Materials</option><option>Formula / Quick Reference Sheets</option></select></div></div><div class="result" id="result">Choose your options to create a resource request.</div><a class="btn" id="ask" href="https://wa.me/919163772876">Request from ASA</a></section><section class="panel"><h2>Resource categories</h2><div class="cards"><article class="item"><h3>Chapter Notes</h3><p>Topic-wise lesson notes.</p></article><article class="item"><h3>PDF Notes</h3><p>Downloadable notes when published.</p></article><article class="item"><h3>Worksheets</h3><p>Practice worksheets.</p></article><article class="item"><h3>Practice Questions</h3><p>Questions for self-practice.</p></article><article class="item"><h3>Revision Materials</h3><p>Quick revision resources.</p></article><article class="item"><h3>Formula Sheets</h3><p>Important formulas and reference sheets.</p></article></div></section></main><footer><div class="wrap"><b>ASA CHILD COACHING CENTRE</b><br>15 Harin Bari 1st Lane, Kolkata-700073, Near Md Jan High School.<br>WhatsApp: 9163772876 · 9007172848</div></footer><script>const junior=['Bengali','English','Hindi','Urdu','Mathematics','Physical Science','Life Science','History','Geography','Computer'];const senior={Science:['English','Physics','Chemistry','Mathematics','Biology','Computer Science'],Arts:['English','Bengali','History','Geography','Political Science','Economics'],Commerce:['English','Accountancy','Business Studies','Economics']};function subjects(c,st){return +c<=10?junior:(senior[st]||[])}const $=id=>document.getElementById(id);function update(){let c=$('cls').selectedOptions[0]?.text||'Class not selected',s=$('sub').value||'Subject not selected',ch=$('chapter').value||'Any chapter',t=$('type').value||'Resource type not selected';$('result').innerHTML=`<b>Your selection</b><br>${c} · ${s}<br>Chapter: ${ch}<br>Resource: ${t}`;$('ask').href='https://wa.me/919163772876?text='+encodeURIComponent(`Please share ${t} for ${c}, ${s}, ${ch}.`)}$('cls').onchange=()=>{$('sub').innerHTML='<option value="">Choose subject</option>'+subjects($('cls').value,'').map(x=>`<option>${x}</option>`).join('');$('sub').disabled=!$('cls').value;update()};['sub','chapter','type'].forEach(x=>$(x).onchange=update);</script></body></html>
+:root{--p:#32145f;--p2:#5b2a91;--ink:#241638;--muted:#766b83;--line:#ece5f5;--soft:#f8f4fc}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f5effc,#fff 420px);font-family:Inter,system-ui,sans-serif;color:var(--ink)}a{color:inherit;text-decoration:none}.wrap{width:min(1000px,calc(100% - 32px));margin:auto}header{background:linear-gradient(135deg,#251044,#5c3189);color:white;padding:20px 0}.brand{font-weight:850;letter-spacing:.06em}.brand small{display:block;color:#e8dafa;font-weight:400;margin-top:4px}main{padding:28px 0 55px}.back{display:inline-block;color:var(--p2);font-size:13px;font-weight:800;margin-bottom:18px}h1{font-size:clamp(27px,4vw,37px);margin:0 0 8px}h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:0 0 8px}.intro,.muted{font-size:13px;color:var(--muted);line-height:1.7}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:17px;box-shadow:0 6px 20px #3b1a5b08}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:800}.field select,.field input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink);font:inherit}.btn{display:inline-block;border:0;background:var(--p2);color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}.btn.light{background:#f1eafa;color:var(--p)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.topic{border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;color:var(--ink);font-weight:750;font-size:12px;cursor:pointer}.topic:hover,.topic.active{border-color:#bda4d9;background:#f8f4fc}.topic span:last-child{color:var(--p2);white-space:nowrap}.lesson{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:17px;display:none}.lesson.show{display:block}.lesson-top{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:center}.lesson-top img{width:100%;height:170px;object-fit:contain;background:#f8f4fc;border-radius:14px;border:1px solid var(--line)}.stages{display:grid;gap:12px;margin-top:18px}.stage{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.stage summary{cursor:pointer;list-style:none;padding:14px 16px;font-size:13px;font-weight:850;background:#f8f4fc}.stage summary::-webkit-details-marker{display:none}.stage summary:after{content:'＋';float:right;color:var(--p2)}.stage[open] summary:after{content:'−'}.stage-body{padding:14px 16px}.stage-body ol{margin:0;padding-left:22px}.stage-body li{padding:5px 0;font-size:13px;line-height:1.5}.answer{color:#4e2c72;font-weight:650}.stage-image{width:100%;max-height:190px;object-fit:contain;background:#faf8fd;border-radius:12px;margin:4px 0 12px}.empty{background:#fbf9ff;border:1px dashed #d9cce8;border-radius:13px;padding:15px;color:var(--muted);font-size:13px;line-height:1.6}.pill{display:inline-block;background:#f1eafa;color:#4a286d;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;margin:0 5px 6px 0}footer{background:#241039;color:#d8cbe7;padding:20px 0;text-align:center;font-size:11px;line-height:1.8}@media(max-width:650px){.row,.grid,.lesson-top{grid-template-columns:1fr}.lesson-top img{height:145px}.panel,.lesson{padding:15px}}
+</style></head><body><header><div class="wrap"><div class="brand">ASA CHILD COACHING CENTRE<small>Learn today, lead tomorrow</small></div></div></header><main class="wrap">
+<a class="back" href="index.html">← Back to ASA Learning Hub</a>
+<h1>Study Materials</h1>
+<p class="intro">Choose a board, class group and subject to practise questions and study model answers.</p>
+<section class="panel">
+<h2>Choose your learning material</h2>
+<div class="row">
+<div class="field"><label for="board">Board</label>
+<select id="board">
+<option value="WBBSE">WBBSE</option>
+<option value="CBSE">CBSE</option>
+<option value="ICSE">ICSE</option>
+</select></div>
+<div class="field"><label for="classGroup">Class Group</label>
+<select id="classGroup">
+<option>Class I–IV</option><option>Class V–VII</option><option>Class VIII–X</option>
+</select></div>
+</div>
+<div class="row">
+<div class="field"><label for="subject">Subject</label><select id="subject"></select></div>
+<div class="field"><label for="questionType">Question Type</label>
+<select id="questionType"><option value="easy">Easy Questions (MCQs)</option><option value="long">Long Descriptive Questions</option></select></div>
+</div>
+<div class="muted" id="subjectNote"></div>
+</section>
+<section class="panel"><h2 id="questionHeading">Questions</h2>
+<p class="muted" id="questionNote">Select a subject to view questions and answers.</p>
+<div id="questions"></div></section>
+<section class="panel"><h2>Learning format</h2>
+<div class="pill">Board-wise materials</div><div class="pill">Class-group based</div>
+<div class="pill">Subject-wise questions</div><div class="pill">Answer key included</div>
+<div class="pill">Descriptive model answers</div></section>
+</main><footer><div class="wrap"><b>ASA CHILD COACHING CENTRE</b><br>15 Harin Bari 1st Lane, Kolkata-700073, Near Md Jan High School.<br>WhatsApp: 9163772876 · 9007172848</div></footer><script src="wbbse-study-data.js"></script><script src="cbse-study-data.js"></script><script src="icse-study-data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const board = $('board'), group = $('classGroup'), subject = $('subject'), type = $('questionType');
+const groups = ['Class I–IV','Class V–VII','Class VIII–X'];
+const subjectSets = {
+ WBBSE:{'Class I–IV':['English','Mathematics','Science','General Knowledge','Health & Physical Education'],'Class V–VII':['English','Mathematics','Science','History','Geography','Computer','General Knowledge'],'Class VIII–X':['English','Mathematics','Life Science','Physical Science','History','Geography','Computer','General Knowledge']},
+ CBSE:{'Class I–IV':['English','Mathematics','Science','General Knowledge'],'Class V–VII':['English','Mathematics','Science','History','Geography','Computer','General Knowledge'],'Class VIII–X':['English','Mathematics','Life Science','Physical Science','History','Geography','Computer','General Knowledge']},
+ ICSE:{'Class I–IV':['English','Mathematics','Science','General Knowledge'],'Class V–VII':['English','Mathematics','Science','History','Geography','Computer','General Knowledge'],'Class VIII–X':['English','Mathematics','Life Science','Physical Science','History','Geography','Computer Studies','General Knowledge']}
+};
+function updateBoardView(){
+ const supported=board.value==='WBBSE'||board.value==='CBSE'||board.value==='ICSE'; group.disabled=!supported; type.disabled=!supported;
+ group.innerHTML=groups.map(g=>`<option>${g}</option>`).join('');
+ if(!supported){subject.innerHTML='';$('questionHeading').textContent=board.value+' Study Materials';$('subjectNote').textContent=board.value+' materials are planned for this section.';$('questionNote').textContent='The '+board.value+' question bank has not been added yet.';$('questions').innerHTML='<div class="empty">This board section is reserved for upcoming '+board.value+' study materials. WBBSE and CBSE materials remain available under their own selections.</div>';return;}
+ updateSubjects();
+}
+function updateSubjects(){
+  const list = subjectSets[board.value]?.[group.value] || [];
+  subject.innerHTML = list.map(s => `<option>${s}</option>`).join('');
+  const longOption = type.querySelector('option[value="long"]');
+  if (longOption) longOption.disabled = group.value === 'Class I–IV';
+  if (group.value === 'Class I–IV') type.value = 'easy';
+  render();
+}
+function render(){
+ const dataset=board.value==='CBSE'?window.CBSE_STUDY:(board.value==='ICSE'?window.ICSE_STUDY:window.WBBSE_STUDY);
+ const data=dataset?.[group.value]?.subjects?.[subject.value]||{};
+ const easy=Array.isArray(data)?data:(data.easy||[]), long=data.long||[], isLong=type.value==='long', items=isLong?long:easy;
+ $('questionHeading').textContent=subject.value+' — '+(isLong?'Long Descriptive Questions':'Easy Questions');
+ $('subjectNote').textContent=board.value+' · '+group.value+' · '+subject.value;
+ $('questionNote').textContent=items.length?`${items.length} ${isLong?'descriptive questions with model answers':'MCQs with answer key'}`:'This ICSE question set is not yet integrated in this archive.';
+ if(!items.length){$('questions').innerHTML='<div class="empty">The question set for this selection has not yet been added.</div>';return;}
+ if(isLong){$('questions').innerHTML=items.map((q,i)=>`<article class="stage"><b>Q${i+1}. ${q.q}</b><div class="answer" style="margin-top:8px">Model Answer: ${q.a}</div></article>`).join('');}
+ else{$('questions').innerHTML=items.map((q,i)=>{const opts=q.slice(1,5),correct=q[5],answer=opts['ABCD'.indexOf(correct)];return `<article class="stage"><b>Q${i+1}. ${q[0]}</b><ol type="A">${opts.map(o=>`<li>${o}</li>`).join('')}</ol><div class="answer">Answer: ${correct}. ${answer}</div></article>`;}).join('');}
+}
+board.addEventListener('change', updateBoardView);
+group.addEventListener('change', updateSubjects);
+subject.addEventListener('change', render);
+type.addEventListener('change', render);
+updateBoardView();
+</script></body></html>

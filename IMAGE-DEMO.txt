@@ -1,0 +1,4 @@
+IMAGE DEMONSTRATION
+Open index.html, choose Study Materials, select WBBPE > Class I > Mathematics, then open Topic 1.
+This sample demonstrates the intended picture-supported lesson layout using a newly created educational illustration.
+The other topics are not yet fully populated with custom illustrations; this is a visual sample for review before applying the image treatment across the curriculum.
